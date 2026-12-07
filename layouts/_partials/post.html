@@ -1,0 +1,18 @@
+{{- /*
+Renders a post in a list: title, byline, then the full content, or the
+summary and a "read more" link when params.summaries is true.
+*/}}
+<article class="post">
+    <h2 class="post-title"><a class="title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+    {{ partial "byline.html" . }}
+    <div class="post-content">
+        {{- if site.Params.summaries }}
+        {{ .Summary }}
+            {{- if .Truncated }}
+        <p class="read-more"><a href="{{ .RelPermalink }}">{{ T "readMore" }}</a></p>
+            {{- end }}
+        {{- else }}
+        {{ .Content }}
+        {{- end }}
+    </div>
+</article>

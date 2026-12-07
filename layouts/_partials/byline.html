@@ -1,0 +1,32 @@
+{{- /*
+Renders "by Author on Date in Term, Term".
+The author comes from the page's `author` front matter, falling back to
+params.author.name; it is linked to params.author.url when it is the site author.
+The terms are those of every taxonomy in params.taxonomies.
+*/}}
+{{- $siteAuthor := site.Params.author.name }}
+{{- $author := .Params.author | default $siteAuthor }}
+{{- $parts := slice }}
+{{- with $author }}
+  {{- $name := htmlEscape . }}
+  {{- if and (eq . $siteAuthor) site.Params.author.url }}
+    {{- $name = printf `<a href="%s">%s</a>` (htmlEscape site.Params.author.url) $name }}
+  {{- end }}
+  {{- $parts = $parts | append (printf "%s %s" (T "by") $name) }}
+{{- end }}
+{{- if not .Date.IsZero }}
+  {{- $time := printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02T15:04:05Z07:00") (.Date | time.Format (site.Params.dateFormat | default ":date_long")) }}
+  {{- $parts = $parts | append (cond (gt (len $parts) 0) (printf "%s %s" (T "on") $time) $time) }}
+{{- end }}
+{{- $terms := slice }}
+{{- range partial "taxonomies.html" . }}
+  {{- range $.GetTerms . }}
+    {{- $terms = $terms | append (printf `<a href="%s">%s</a>` .RelPermalink (htmlEscape .LinkTitle)) }}
+  {{- end }}
+{{- end }}
+{{- with $terms }}
+  {{- $parts = $parts | append (printf "%s %s" (T "in") (delimit . ", ")) }}
+{{- end }}
+{{- with $parts }}
+<p class="post-byline">{{ delimit . " " | safeHTML }}</p>
+{{- end }}

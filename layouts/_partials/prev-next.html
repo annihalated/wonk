@@ -1,0 +1,13 @@
+{{- /* Links to the previous and next post in the same section, by date. */}}
+{{- $newer := .NextInSection }}
+{{- $older := .PrevInSection }}
+{{- if or $newer $older }}
+<nav class="prev-next" aria-label="{{ T "morePosts" }}">
+    {{- with $older }}
+    <p class="prev-next-older">← <a href="{{ .RelPermalink }}" rel="prev">{{ .LinkTitle }}</a></p>
+    {{- end }}
+    {{- with $newer }}
+    <p class="prev-next-newer"><a href="{{ .RelPermalink }}" rel="next">{{ .LinkTitle }}</a> →</p>
+    {{- end }}
+</nav>
+{{- end }}

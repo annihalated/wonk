@@ -1,1 +1,6 @@
-# Theme config.
+# Wonk theme configuration. Site settings belong in your own site's config;
+# see exampleSite/hugo.toml for every option the theme reads.
+
+[module]
+  [module.hugoVersion]
+    min = '0.158.0'

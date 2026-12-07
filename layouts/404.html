@@ -1,1 +1,8 @@
-<h1>Uh, this page doesn't seem to exist</h1>
+{{ define "main" }}
+<article class="post">
+    <h1 class="post-title">{{ T "pageNotFound" }}</h1>
+    <div class="post-content">
+        <p><a href="{{ site.Home.RelPermalink }}">{{ T "backHome" }}</a></p>
+    </div>
+</article>
+{{ end }}

@@ -1,0 +1,5 @@
+<footer class="footer">
+    {{- with site.Params.footer }}
+    <p>{{ . | markdownify }}</p>
+    {{- end }}
+</footer>

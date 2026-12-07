@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction "ltr" }}"{{ if site.Params.darkMode }} class="wonk-dark-auto"{{ end }}>
+<head>
+    {{- partial "head.html" . }}
+</head>
+<body>
+    <a class="skip-link" href="#content">{{ T "skipToContent" }}</a>
+    {{- partial "header.html" . }}
+    {{- $left := partial "sidebar-left.html" . | strings.TrimSpace }}
+    {{- $right := partial "sidebar-right.html" . | strings.TrimSpace }}
+    <div class="main">
+        <main class="content" id="content">
+            {{- block "main" . }}{{ end }}
+        </main>
+        {{- with $right }}
+        <aside class="sidebar sidebar-right">
+            {{ . | safeHTML }}
+        </aside>
+        {{- end }}
+        {{- with $left }}
+        <aside class="sidebar sidebar-left">
+            {{ . | safeHTML }}
+        </aside>
+        {{- end }}
+    </div>
+    {{- partial "footer.html" . }}
+    {{- partial "hooks/body-end.html" . }}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{{ define "main" }}
+    {{- .Content }}
+    {{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
+    {{- $paginator := .Paginate $pages }}
+    {{- range $paginator.Pages }}
+        {{ partial "post.html" . }}
+    {{- end }}
+    {{ partial "pagination.html" . }}
+{{ end }}

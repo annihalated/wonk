@@ -1,0 +1,12 @@
+{{- /*
+Renders one list per entry in params.leftSidebar. Each entry names a site
+menu and the heading shown above it. Menus with no entries are skipped.
+*/}}
+{{- $default := slice
+  (dict "menu" "author" "title" (T "author"))
+  (dict "menu" "blogroll" "title" (T "blogroll"))
+  (dict "menu" "other" "title" (T "otherLinks"))
+}}
+{{- range site.Params.leftSidebar | default $default }}
+  {{- partial "menu.html" (dict "page" $ "menuID" .menu "title" .title) }}
+{{- end }}

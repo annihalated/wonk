@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="post">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- /* Pages outside the main sections, such as an About page, get no byline. */}}
+    {{- if in site.Params.mainSections .Section }}
+    {{ partial "byline.html" . }}
+    {{- end }}
+    <div class="post-content">
+        {{ .Content }}
+    </div>
+    {{- if in site.Params.mainSections .Section }}
+    {{ partial "prev-next.html" . }}
+    {{- end }}
+</article>
+{{ end }}

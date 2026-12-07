@@ -1,0 +1,21 @@
+{{- /*
+Renders a headed list of links for a site menu, or nothing if the menu is empty.
+
+@context {page} page The current page.
+@context {string} menuID The menu identifier.
+@context {string} title The heading shown above the list.
+*/}}
+{{- $page := .page }}
+{{- $title := .title }}
+{{- with index site.Menus .menuID }}
+<nav{{ with $title }} aria-label="{{ . }}"{{ end }}>
+    {{- with $title }}
+    <h2 class="sidebar-title">{{ . }}</h2>
+    {{- end }}
+    <ul>
+        {{- range . }}
+        <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent .Menu . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+    </ul>
+</nav>
+{{- end }}

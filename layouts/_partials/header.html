@@ -1,0 +1,15 @@
+{{- /* The site title is the page's h1 only on the home page; elsewhere the page's own title is. */}}
+<header class="header">
+    {{- if .IsHome }}
+    <h1 class="headline">{{ partial "inline/headline.html" . }}</h1>
+    {{- else }}
+    <p class="headline">{{ partial "inline/headline.html" . }}</p>
+    {{- end }}
+</header>
+
+{{- define "_partials/inline/headline.html" }}
+        <span class="site-title"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}{{ cond (isset site.Params "titlesuffix") site.Params.titleSuffix "." }}</a></span>
+        {{- with site.Params.description }}
+        <span class="site-description">{{ . }}</span>
+        {{- end }}
+{{- end }}

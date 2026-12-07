@@ -1,0 +1,20 @@
+{{- /*
+Bundles the theme stylesheet with any extra stylesheets listed in
+params.customCSS (paths relative to the site's assets directory).
+*/}}
+{{- $styles := slice (resources.Get "css/style.css") }}
+{{- range site.Params.customCSS }}
+  {{- with resources.Get . }}
+    {{- $styles = $styles | append . }}
+  {{- else }}
+    {{- warnf "wonk: customCSS file %q was not found in the assets directory" . }}
+  {{- end }}
+{{- end }}
+{{- $css := $styles | resources.Concat "css/wonk.css" }}
+{{- if hugo.IsDevelopment }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- else }}
+  {{- with $css | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end }}
+{{- end }}

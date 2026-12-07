@@ -1,0 +1,393 @@
+/*
+ * Wonk. Override any of these variables from a stylesheet listed in
+ * params.customCSS, e.g. :root { --wonk-link: #a00; }
+ */
+:root {
+    --wonk-bg: #fcfcfc;
+    --wonk-text: #111;
+    --wonk-muted: #4a525a;
+    --wonk-link: #2057B5;
+    --wonk-rule: lightgrey;
+    --wonk-quote-rule: #ddd;
+    --wonk-code-bg: #f0f0f0;
+    --wonk-serif: Georgia, 'Times New Roman', Times, serif;
+    --wonk-sans: Arial, Helvetica, sans-serif;
+    --wonk-mono: Menlo, Consolas, 'Liberation Mono', monospace;
+    --wonk-measure: none; /* e.g. 75ch to cap line length */
+}
+
+/* Dark colours, used only when params.darkMode is true and the reader's
+   system prefers dark. */
+@media (prefers-color-scheme: dark) {
+    :root.wonk-dark-auto {
+        --wonk-bg: #1b1c1e;
+        --wonk-text: #e2e2e2;
+        --wonk-muted: #a3abb3;
+        --wonk-link: #8fb4f5;
+        --wonk-rule: #3d3f42;
+        --wonk-quote-rule: #4a4c50;
+        --wonk-code-bg: #2a2b2e;
+    }
+}
+
+/* Layout */
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--wonk-bg);
+    color: var(--wonk-text);
+}
+
+.main {
+    display: flex;
+    background: var(--wonk-bg);
+}
+
+/* Main elements */
+
+blockquote {
+    border-left: 1px solid var(--wonk-quote-rule);
+    margin: 0 0 1.571em 0.786em;
+    padding-left: 0.786em;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+    color: var(--wonk-link);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--wonk-link);
+    outline-offset: 2px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--wonk-serif);
+}
+
+p, li, dd, dt, td, th, figcaption {
+    font-size: 14px;
+    line-height: 1.571em;
+    font-family: var(--wonk-sans);
+}
+
+code, kbd, pre {
+    font-family: var(--wonk-mono);
+    font-size: 13px;
+}
+
+:not(pre) > code {
+    background: var(--wonk-code-bg);
+    padding: 0.1em 0.3em;
+    border-radius: 2px;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 0.75em 1em;
+    line-height: 1.5;
+    background: var(--wonk-code-bg);
+}
+
+/* Highlighted blocks carry their own background from params.codeStyle;
+   dark styles also set their own text colour, which overrides this. */
+.highlight pre {
+    color: #111;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--wonk-rule);
+    margin: 1.5em 0;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 0 0 1.571em;
+    display: block;
+    overflow-x: auto;
+}
+
+th, td {
+    border-bottom: 1px solid var(--wonk-rule);
+    padding: 0.3em 0.8em 0.3em 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+figure {
+    margin: 0 0 1.571em;
+}
+
+figcaption {
+    color: var(--wonk-muted);
+    font-size: 12px;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 0.5em 1em;
+    background: var(--wonk-bg);
+    font-family: var(--wonk-sans);
+    z-index: 10;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* Header */
+
+.header {
+    min-height: 15vh;
+    padding-left: 5%;
+    border-bottom: 1px solid var(--wonk-rule);
+    overflow: hidden;
+}
+
+.headline {
+    font-family: var(--wonk-serif);
+    font-size: 40px;
+    font-weight: bold;
+    line-height: normal;
+    margin: 0.67em 0;
+}
+
+.site-title {
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+}
+
+.site-title a:hover {
+    text-decoration: none;
+}
+
+.site-description {
+    font-family: var(--wonk-sans);
+    font-size: 70%;
+    color: var(--wonk-muted);
+}
+
+/* Columns, ordered so the content sits between the sidebars on wide screens
+   and comes first when they stack on narrow ones. */
+
+.sidebar-left {
+    order: 1;
+    width: 10%;
+    padding-left: 2%;
+    border-right: 1px solid var(--wonk-rule);
+}
+
+.content {
+    order: 2;
+    flex: 1;
+    min-width: 0;
+    padding-right: 2.5%;
+    padding-left: 2.5%;
+}
+
+.sidebar-right {
+    order: 3;
+    width: 15%;
+    border-left: 1px solid var(--wonk-rule);
+}
+
+.sidebar {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-right: 1%;
+    min-height: 100vh;
+}
+
+.sidebar-right {
+    padding-left: 1%;
+}
+
+.sidebar-title {
+    font-size: 1em;
+    margin: 1.33em 0;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar p, .sidebar li {
+    font-size: 13px;
+}
+
+.sidebar a[aria-current="page"] {
+    color: var(--wonk-text);
+}
+
+/* Posts */
+
+.post {
+    max-width: var(--wonk-measure);
+}
+
+.post-title, .list-title {
+    font-size: 1.5em;
+    margin-top: 0.83em;
+}
+
+.post-title {
+    margin-bottom: 1px;
+    color: var(--wonk-link);
+}
+
+.post-title a:hover {
+    text-decoration: none;
+}
+
+.post-byline {
+    font-size: 11px;
+    margin-top: 0.5em;
+    color: var(--wonk-text);
+}
+
+/* Links inside posts are underlined so they don't rely on colour alone. */
+.post-content a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.post-content .footnotes {
+    font-size: 12px;
+    border-top: 1px solid var(--wonk-rule);
+    margin-top: 2em;
+}
+
+.post-content .footnotes hr {
+    display: none;
+}
+
+.read-more {
+    margin-top: 0;
+}
+
+.prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    border-top: 1px solid var(--wonk-rule);
+    margin-top: 2em;
+}
+
+.prev-next-newer {
+    margin-left: auto;
+    text-align: right;
+}
+
+.unformatted-list {
+    list-style-type: none;
+}
+
+/* Archive and term lists */
+
+.archive-year {
+    font-size: 1.17em;
+    margin: 1.5em 0 0.5em;
+}
+
+.archive {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.archive time {
+    display: inline-block;
+    min-width: 5em;
+    color: var(--wonk-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Pagination (Hugo's built-in pagination partial) */
+
+.pagination {
+    list-style-type: none;
+    text-align: center;
+    padding: 0;
+}
+
+.pagination li {
+    display: inline;
+    font-size: 16px;
+    margin: 2px;
+    padding: 2px;
+}
+
+.pagination .active a {
+    color: var(--wonk-text);
+}
+
+.pagination .disabled a {
+    color: var(--wonk-muted);
+}
+
+/* Footer */
+
+.footer {
+    border-top: 1px solid var(--wonk-rule);
+    padding: 0 5%;
+}
+
+.footer:empty {
+    display: none;
+}
+
+/* Narrow screens */
+@media only screen and (max-width: 767px) {
+    .main {
+        display: block;
+    }
+
+    .header {
+        min-height: fit-content;
+        border: none;
+    }
+
+    .headline {
+        font-size: 32px;
+    }
+
+    .sidebar, .content {
+        border: none;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: fit-content;
+    }
+
+    .sidebar {
+        padding-left: 1em;
+        border-top: 1px solid var(--wonk-rule);
+    }
+}
+
+@media print {
+    .sidebar, .skip-link, .prev-next, .pagination {
+        display: none;
+    }
+
+    .header {
+        min-height: 0;
+    }
+}

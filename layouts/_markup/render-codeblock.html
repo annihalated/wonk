@@ -1,0 +1,7 @@
+{{- /*
+Highlights fenced code blocks with params.codeStyle (default "friendly", a
+light style that suits the theme). Other markup.highlight settings, such as
+lineNos, still apply. See https://xyproto.github.io/splash/docs/ for styles.
+*/}}
+{{- $opts := dict "style" (site.Params.codeStyle | default "friendly") }}
+{{- (transform.HighlightCodeBlock . $opts).Wrapped }}

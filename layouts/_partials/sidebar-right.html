@@ -1,0 +1,28 @@
+{{- partial "menu.html" (dict "page" . "menuID" "main" "title" (T "pages")) }}
+
+{{- range partial "taxonomies.html" . }}
+  {{- $taxonomy := . }}
+  {{- with index site.Taxonomies . }}
+    {{- $title := (site.GetPage $taxonomy).LinkTitle }}
+<nav aria-label="{{ $title }}">
+    <h2 class="sidebar-title">{{ $title }}</h2>
+    <ul>
+        {{- range .Alphabetical }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+        {{- end }}
+    </ul>
+</nav>
+  {{- end }}
+{{- end }}
+
+{{- $count := cond (isset site.Params "recentposts") site.Params.recentPosts 10 }}
+{{- with first $count (where site.RegularPages "Section" "in" site.Params.mainSections) }}
+<nav aria-label="{{ T "recentPosts" }}">
+    <h2 class="sidebar-title">{{ T "recentPosts" }}</h2>
+    <ul>
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+    </ul>
+</nav>
+{{- end }}

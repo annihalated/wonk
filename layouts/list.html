@@ -1,0 +1,11 @@
+{{- /* Taxonomy terms (e.g. /categories/law/): the term's posts, paginated. */ -}}
+{{ define "main" }}
+    <h1 class="list-title">{{ with .Parent }}{{ if eq .Kind "taxonomy" }}{{ .LinkTitle }}: {{ end }}{{ end }}{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="post-content">{{ . }}</div>
+    {{- end }}
+    {{- range (.Paginate .RegularPagesRecursive).Pages }}
+        {{ partial "post.html" . }}
+    {{- end }}
+    {{ partial "pagination.html" . }}
+{{ end }}

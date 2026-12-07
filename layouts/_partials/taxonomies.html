@@ -1,0 +1,12 @@
+{{- /*
+Returns the taxonomies shown in bylines and the right sidebar: params.taxonomies,
+or ["categories"] if unset. Taxonomies the site doesn't define are skipped.
+*/}}
+{{- $names := site.Params.taxonomies | default (slice "categories") }}
+{{- $result := slice }}
+{{- range $names }}
+  {{- if isset site.Taxonomies . }}
+    {{- $result = $result | append . }}
+  {{- end }}
+{{- end }}
+{{- return $result }}
